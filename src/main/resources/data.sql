@@ -55,9 +55,13 @@ CREATE TABLE IF NOT EXISTS event_registrations (
 -- Optional: Insert Admin User (for testing)
 -- Password here should be BCrypt hashed
 -- Example BCrypt hash for 'admin123' (Spring Security compatible)
+-- 
+-- NOTE: This file is typically only executed with H2 database (ddl-auto=create/create-drop)
+-- For PostgreSQL production, use migrations or manual SQL scripts
 -- ===============================
-MERGE INTO users (username, email, password, role)
-KEY(username)
-VALUES ('admin', 'admin@campus.edu', '$2a$10$X9S8w1H1F8uV4O8sjp9eE.5dDgL3eZf3v1h5KZnM3fPZq1sJ2lKxO', 'ADMIN');
+-- PostgreSQL compatible INSERT (ON CONFLICT DO NOTHING)
+INSERT INTO users (username, email, password, role)
+VALUES ('admin', 'admin@campus.edu', '$2a$10$X9S8w1H1F8uV4O8sjp9eE.5dDgL3eZf3v1h5KZnM3fPZq1sJ2lKxO', 'ADMIN')
+ON CONFLICT (username) DO NOTHING;
 
 
