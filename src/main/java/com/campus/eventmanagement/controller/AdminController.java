@@ -1,7 +1,9 @@
 package com.campus.eventmanagement.controller;
 
 import com.campus.eventmanagement.dto.EventResponse;
+import com.campus.eventmanagement.dto.RegisteredStudentResponse;
 import com.campus.eventmanagement.service.EventService;
+import com.campus.eventmanagement.service.RegistrationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -19,6 +21,7 @@ import java.util.List;
 public class AdminController {
 
     private final EventService eventService;
+    private final RegistrationService registrationService;
 
     /**
      * Get all events (pending & approved)
@@ -56,5 +59,18 @@ public class AdminController {
     public ResponseEntity<EventResponse> rejectEvent(@PathVariable Long eventId) {
         EventResponse response = eventService.rejectEvent(eventId);
         return ResponseEntity.ok(response);
+    }
+
+    /**
+     * Get registered students for an event
+     * GET /admin/events/{eventId}/students
+     * @param eventId Event ID
+     * @return List of RegisteredStudentResponse
+     */
+    @GetMapping("/events/{eventId}/students")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<List<RegisteredStudentResponse>> getRegisteredStudents(@PathVariable Long eventId) {
+        List<RegisteredStudentResponse> students = registrationService.getRegisteredStudents(eventId);
+        return ResponseEntity.ok(students);
     }
 }

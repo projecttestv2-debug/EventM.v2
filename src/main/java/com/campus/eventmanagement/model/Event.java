@@ -36,6 +36,9 @@ public class Event {
     @Column(nullable = false, length = 200)
     private String venue;
 
+    @Column(name = "poster_url", length = 500)
+    private String posterUrl;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private EventStatus status = EventStatus.PENDING;

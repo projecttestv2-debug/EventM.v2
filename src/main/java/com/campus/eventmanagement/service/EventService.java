@@ -51,6 +51,7 @@ public class EventService {
         event.setDescription(eventRequest.getDescription());
         event.setDate(eventRequest.getDate());
         event.setVenue(eventRequest.getVenue());
+        event.setPosterUrl(eventRequest.getPosterUrl());
         event.setStatus(Event.EventStatus.PENDING);
         event.setOrganizer(organizer);
         event.setCreatedAt(LocalDateTime.now());

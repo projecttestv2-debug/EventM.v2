@@ -21,6 +21,7 @@ public class EventResponse {
     private String description;
     private LocalDateTime date;
     private String venue;
+    private String posterUrl;
     private String status;
     private String organizerName;
     private Long organizerId;
@@ -37,6 +38,7 @@ public class EventResponse {
         response.setDescription(event.getDescription());
         response.setDate(event.getDate());
         response.setVenue(event.getVenue());
+        response.setPosterUrl(event.getPosterUrl());
         response.setStatus(event.getStatus().name());
         response.setOrganizerName(event.getOrganizer() != null ? event.getOrganizer().getUsername() : "N/A");
         response.setOrganizerId(event.getOrganizer() != null ? event.getOrganizer().getId() : null);

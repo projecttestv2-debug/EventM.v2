@@ -1,5 +1,6 @@
 package com.campus.eventmanagement.service;
 
+import com.campus.eventmanagement.dto.RegisteredStudentResponse;
 import com.campus.eventmanagement.exception.CustomException;
 import com.campus.eventmanagement.model.Event;
 import com.campus.eventmanagement.model.EventRegistration;
@@ -13,6 +14,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Registration Service
@@ -77,5 +80,21 @@ public class RegistrationService {
                 .orElseThrow(() -> new CustomException("Event not found", HttpStatus.NOT_FOUND));
 
         return registrationRepository.existsByStudentAndEvent(student, event);
+    }
+
+    /**
+     * Get all registered students for an event
+     * @param eventId Event ID
+     * @return List of RegisteredStudentResponse
+     * @throws CustomException if event not found
+     */
+    public List<RegisteredStudentResponse> getRegisteredStudents(Long eventId) {
+        Event event = eventRepository.findById(eventId)
+                .orElseThrow(() -> new CustomException("Event not found", HttpStatus.NOT_FOUND));
+
+        List<EventRegistration> registrations = registrationRepository.findByEvent(event);
+        return registrations.stream()
+                .map(RegisteredStudentResponse::fromRegistration)
+                .collect(Collectors.toList());
     }
 }

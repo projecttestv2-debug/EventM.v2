@@ -32,4 +32,6 @@ public class EventRequest {
     @NotBlank(message = "Venue is required")
     @Size(max = 200, message = "Venue must not exceed 200 characters")
     private String venue;
+
+    private String posterUrl;
 }
